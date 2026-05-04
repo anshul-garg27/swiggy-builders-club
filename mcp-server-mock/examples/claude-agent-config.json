@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy into ~/.claude/mcp.json (Claude Code) or ~/Library/Application Support/Claude/claude_desktop_config.json (Claude Desktop). Replace ABSOLUTE_PATH with the real path to your mcp-server-mock/dist directory after `npm run build`.",
+  "mcpServers": {
+    "swiggy-food": {
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/mcp-server-mock/dist/food-server.js"]
+    },
+    "swiggy-instamart": {
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/mcp-server-mock/dist/instamart-server.js"]
+    },
+    "swiggy-dineout": {
+      "command": "node",
+      "args": ["ABSOLUTE_PATH/mcp-server-mock/dist/dineout-server.js"]
+    }
+  },
+  "_when_approved_swap_to": {
+    "mcpServers": {
+      "swiggy-food":      { "type": "http", "url": "https://mcp.swiggy.com/food" },
+      "swiggy-instamart": { "type": "http", "url": "https://mcp.swiggy.com/im" },
+      "swiggy-dineout":   { "type": "http", "url": "https://mcp.swiggy.com/dineout" }
+    }
+  }
+}

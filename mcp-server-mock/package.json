@@ -1,0 +1,27 @@
+{
+  "name": "swiggy-mcp-server-mock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local stdio MCP servers mirroring Swiggy Food, Instamart, and Dineout for development before Swiggy API keys arrive.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev:food": "tsx watch src/food-server.ts",
+    "dev:instamart": "tsx watch src/instamart-server.ts",
+    "dev:dineout": "tsx watch src/dineout-server.ts",
+    "start:food": "node dist/food-server.js",
+    "start:instamart": "node dist/instamart-server.js",
+    "start:dineout": "node dist/dineout-server.js",
+    "example:flow": "tsx examples/test-chained-flow.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
